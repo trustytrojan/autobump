@@ -28,8 +28,9 @@
 		"stop": "bash -c 'kill $(<pid)'"
 	},
 	"imports": {
-		"discord.js-selfbot-v13": "npm:discord.js-selfbot-v13@^3.6.1",
-		"dotenv": "npm:dotenv@^16.5.0",
-		"out-of-character": "npm:out-of-character@^2.0.1"
+		"debug": "npm:debug@^4.4.3",
+		"discord.js-selfbot-v13": "npm:discord.js-selfbot-v13@^3.7.1",
+		"dotenv": "npm:dotenv@^17.2.3",
+		"out-of-character": "npm:out-of-character@^2.1.0"
 	}
 }

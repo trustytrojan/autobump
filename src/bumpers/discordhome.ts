@@ -6,7 +6,7 @@ import {
 	TextChannel,
 } from 'discord.js-selfbot-v13';
 import { log, millisFrom, wait } from '../util.ts';
-import ooc from 'out-of-character';
+import * as ooc from 'out-of-character';
 
 /**
  * Sends `/bump` to DH Bump in `channel`, and responds to the challenge.
