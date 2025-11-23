@@ -1,5 +1,10 @@
 import assert from 'node:assert';
-import Discord from 'discord.js-selfbot-v13';
+import {
+	Message,
+	MessageActionRow,
+	PartialMessage,
+	TextChannel,
+} from 'discord.js-selfbot-v13';
 import { log, millisFrom, wait } from '../util.ts';
 import ooc from 'out-of-character';
 
@@ -8,24 +13,41 @@ import ooc from 'out-of-character';
  * @returns The time in milliseconds until we can `/bump` again.
  */
 export default async function discordhome(
-	channel: Discord.TextChannel,
+	channel: TextChannel,
 ): Promise<number> {
-	let msg;
+	let msg: Message;
 
 	try {
-		msg = await channel.sendSlash('826100334534328340', 'bump');
+		msg = await channel.sendSlash('826100334534328340', 'bump') as Message;
 	} catch {
 		log(`/bump interaction failed, trying again in 1 minute`);
 		return millisFrom({ minutes: 1 });
 	}
 
-	assert(msg instanceof Discord.Message);
+	assert(msg instanceof Message);
+
+	// Wait for deferred response
+	await new Promise<void>((resolve) => {
+		const messageUpdateHandler = (
+			_: Message | PartialMessage,
+			newMessage: Message | PartialMessage,
+		) => {
+			if (newMessage.id !== msg.id || newMessage.partial)
+				return;
+			msg = newMessage;
+			msg.client.off('messageUpdate', messageUpdateHandler);
+			resolve();
+		};
+		msg.client.on('messageUpdate', messageUpdateHandler);
+	});
+
+	assert(msg.embeds[0] || msg.content);
 	const embed = msg.embeds[0];
 
 	if (embed) {
 		const { description, title } = embed;
 
-		if (description?.includes('Unfortunately, ')) {
+		if (description?.includes('Unfortunately')) {
 			const match = description.match(
 				/(\d+)\s*hours?\s*(\d+)\s*minutes?/,
 			);
@@ -44,7 +66,7 @@ export default async function discordhome(
 
 		// Sometimes it doesn't give a math challenge.
 		if (
-			description?.startsWith('Your server has been bumped successfully!')
+			description?.includes('Next bump available in')
 		) {
 			log('Bumped!');
 			return millisFrom({ hours: 2, minutes: 1 });
@@ -67,9 +89,10 @@ export default async function discordhome(
 
 		const result = eval(mathExpression);
 		assert(typeof result === 'number');
-		const buttonCustomId = msg.components[0].components.find(
-			(b) => b.type === 'BUTTON' && b.label == result.toString(),
-		)?.customId;
+		const buttonCustomId = (msg.components[0] as MessageActionRow)
+			.components.find(
+				(b) => b.type === 'BUTTON' && b.label == result.toString(),
+			)?.customId;
 		assert(buttonCustomId);
 
 		// sometimes the button click fails... gonna have to keep trying
@@ -100,9 +123,7 @@ export default async function discordhome(
 			}
 		}
 
-		// 2/27/25 - THEY FIXED THEIR BOT: interaction doesnt fail but updates the message.
-		// Now we need to check it for a success message
-		if (msg.embeds[0].description?.includes('bumped successfully')) {
+		if (msg.embeds[0].description?.includes('Next bump available in')) {
 			log('Bumped after math quiz!');
 			return millisFrom({ hours: 2, minutes: 1 });
 		}
