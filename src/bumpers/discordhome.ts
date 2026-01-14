@@ -64,9 +64,8 @@ export default async function discordhome(
 		if (title === 'Bump Error!')
 			throw new Error(embed.description!);
 
-		// Sometimes it doesn't give a math challenge.
 		if (
-			description?.includes('Next bump available in')
+			description?.includes('listing fresh')
 		) {
 			log('Bumped!');
 			return millisFrom({ hours: 2, minutes: 1 });
@@ -123,7 +122,7 @@ export default async function discordhome(
 			}
 		}
 
-		if (msg.embeds[0].description?.includes('Next bump available in')) {
+		if (msg.embeds[0].description?.includes('listing fresh')) {
 			log('Bumped after math quiz!');
 			return millisFrom({ hours: 2, minutes: 1 });
 		}
