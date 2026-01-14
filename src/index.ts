@@ -56,8 +56,9 @@ const signalHandler = async (signal: NodeJS.Signals) => {
 	process.exit();
 };
 
-process.on('SIGINT', signalHandler);
-process.on('SIGTERM', signalHandler);
+// have to pass the signal name manually on Deno
+process.on('SIGINT', () => signalHandler('SIGINT'));
+process.on('SIGTERM', () => signalHandler('SIGTERM'));
 
 // fetch contact user
 const contact_user = CONTACT_USER_ID
