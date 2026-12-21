@@ -1,4 +1,4 @@
-import { Client, TextChannel } from 'discord.js-selfbot-v13';
+import { Client, TextChannel } from 'discord.js-selfbot-youtsuho-v13';
 import assert from 'node:assert';
 import process from 'node:process';
 import { log } from './util.ts';
@@ -17,7 +17,7 @@ if (!DISBOARD_CHANNEL_ID && !DISCORDHOME_CHANNEL_ID && !DISCODUS_CHANNEL_ID)
 
 // setup discord.js client
 const client = new Client({ presence: { status: 'invisible' } });
-await client.login();
+await client.QRLogin();
 log(`Logged in as: ${client.user?.tag}`);
 
 // setup error/interrupt handling

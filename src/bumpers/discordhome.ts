@@ -4,7 +4,7 @@ import {
 	MessageActionRow,
 	PartialMessage,
 	TextChannel,
-} from 'discord.js-selfbot-v13';
+} from 'discord.js-selfbot-youtsuho-v13';
 import { log, millisFrom, wait } from '../util.ts';
 import * as ooc from 'out-of-character';
 
@@ -28,17 +28,15 @@ export default async function discordhome(
 
 	// Wait for deferred response
 	await new Promise<void>((resolve) => {
-		const messageUpdateHandler = (
+		msg.client.once('messageUpdate', (
 			_: Message | PartialMessage,
 			newMessage: Message | PartialMessage,
 		) => {
-			if (newMessage.id !== msg.id || newMessage.partial)
+			if (newMessage.id !== msg.id || (newMessage as any).partial)
 				return;
-			msg = newMessage;
-			msg.client.off('messageUpdate', messageUpdateHandler);
+			msg = newMessage as any;
 			resolve();
-		};
-		msg.client.on('messageUpdate', messageUpdateHandler);
+		});
 	});
 
 	assert(msg.embeds[0] || msg.content);

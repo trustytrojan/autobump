@@ -1,5 +1,5 @@
 import assert from 'node:assert';
-import Discord from 'discord.js-selfbot-v13';
+import Discord from 'discord.js-selfbot-youtsuho-v13';
 import { log, millisFrom } from '../util.ts';
 
 /**
