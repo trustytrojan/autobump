@@ -38,7 +38,7 @@ async def bump(
         if embed.title == "Bump Error!":
             raise RuntimeError(description or "DiscordHome returned a bump error")
 
-        if "listing fresh" in description:
+        if "bump is live" in description:
             log("Bumped DiscordHome")
             return millis_from(hours=2, minutes=1)
 
@@ -54,7 +54,6 @@ async def bump(
             (
                 component
                 for row in message.components
-                if isinstance(row, discord.ActionRow)
                 for component in row.children
                 if isinstance(component, discord.Button)
                 and component.custom_id is not None
@@ -91,7 +90,7 @@ async def bump(
                 raise
 
         if message.embeds and message.embeds[0].description:
-            if "listing fresh" in message.embeds[0].description:
+            if "bump is live" in message.embeds[0].description:
                 log("Bumped DiscordHome after answering the math question")
                 return millis_from(hours=2, minutes=1)
         raise RuntimeError("DiscordHome did not confirm the bump after the challenge")
