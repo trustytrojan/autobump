@@ -1,0 +1,1 @@
+"""Supported bump bot integrations."""
