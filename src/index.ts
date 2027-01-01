@@ -17,7 +17,7 @@ if (!DISBOARD_CHANNEL_ID && !DISCORDHOME_CHANNEL_ID && !DISCODUS_CHANNEL_ID)
 
 // setup discord.js client
 const client = new Client({ presence: { status: 'invisible' } });
-await client.QRLogin();
+await client.login();
 log(`Logged in as: ${client.user?.tag}`);
 
 // setup error/interrupt handling
