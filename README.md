@@ -42,3 +42,20 @@ python main.py
 ```
 
 Press `Ctrl+C` to stop it cleanly.
+
+## Aliucord plugin
+
+The `aliucord-plugin` directory contains an Aliucord plugin for DISBOARD only. Build it from
+that directory with:
+
+```sh
+./gradlew :plugins:Autobump:make
+```
+
+In Aliucord, run `/autobump` in the server channel where DISBOARD is installed to enable
+automatic bumps; run it again to disable them. The plugin sends the real DISBOARD `/bump`
+application command every 2 hours and 1 minute while Aliucord is running, and retries after
+one minute if a request fails. It resumes automatically after restarting Aliucord.
+
+> **Warning:** Like the Python client above, this automates a user account and may violate
+> Discord's terms or lead to account restrictions. Use at your own risk.
