@@ -17,7 +17,7 @@ one minute if a request fails. It resumes automatically after restarting Aliucor
 GitHub Actions builds the plugin on pushes and pull requests. To build on demand, open the
 repository's **Actions** tab, choose **Build Aliucord plugin**, and select **Run workflow**.
 Download the `Autobump-<commit>` artifact from the completed workflow run. The artifact
-contains `Autobump.zip`, ready to install in Aliucord.
+contains `Autobump.zip`, ready to install in Aliucord, and remains available for 14 days.
 
 ## Build locally
 
