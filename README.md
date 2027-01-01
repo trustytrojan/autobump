@@ -1,44 +1,31 @@
-# autobump
+# Autobump
 
-A Discord selfbot that automatically bumps DISBOARD, DiscordHome, and Discodus listings.
-It uses [`discord.py-self`](https://github.com/dolfies/discord.py-self) for Discord interactions.
+An Aliucord plugin that automatically bumps DISBOARD listings.
 
-Credit to [Lozarth/Disboard-Auto-Bump-Selfbot](https://github.com/Lozarth/Disboard-Auto-Bump-Selfbot)
-for the original DISBOARD bumping code and inspiration.
+## Use
 
-> **Warning:** Discord does not officially support or permit selfbots. Using a user account
-> token with automation may result in account restrictions or termination. Use this software
-> only if you understand and accept that risk.
+In Aliucord, run `/autobump` in the server channel where DISBOARD is installed to enable
+automatic bumps; run it again to disable them. The plugin sends the DISBOARD `/bump`
+application command every 2 hours and 1 minute while Aliucord is running, and retries after
+one minute if a request fails. It resumes automatically after restarting Aliucord.
 
-## Requirements
+> **Warning:** This automates a user account and may violate Discord's terms or lead to
+> account restrictions. Use at your own risk.
 
-- Python 3.10 or newer
-- A Discord user account token (not a bot token)
+## Download a built plugin
 
-Install the dependencies:
+GitHub Actions builds the plugin on pushes and pull requests. To build on demand, open the
+repository's **Actions** tab, choose **Build Aliucord plugin**, and select **Run workflow**.
+Download the `Autobump-<commit>` artifact from the completed workflow run. The artifact
+contains `Autobump.zip`, ready to install in Aliucord, and remains available for 14 days.
 
-```sh
-python -m pip install -r requirements.txt
-```
+## Build locally
 
-Create a `.env` file:
-
-```sh
-DISCORD_TOKEN=
-
-# Optional user to DM if an error occurs
-CONTACT_USER_ID=
-
-# Configure one or more bump channels
-DISBOARD_CHANNEL_ID=
-DISCORDHOME_CHANNEL_ID=
-DISCODUS_CHANNEL_ID=
-```
-
-Start the process in the foreground with:
+With Nix, enter the development shell from the repository root:
 
 ```sh
-python main.py
+nix develop
+./gradlew :plugins:Autobump:make
 ```
 
-Press `Ctrl+C` to stop it cleanly.
+The plugin zip is written to `plugins/Autobump/builds/outputs/Autobump.zip`.
